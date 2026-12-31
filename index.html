@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/fx.css">
+<link rel="stylesheet" href="assets/css/puppet.css">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -52,6 +54,23 @@
 
   <section class="sec" style="padding-top:clamp(64px,8vw,100px);padding-bottom:0">
     <div class="wrap"><div class="stats" data-reveal><div class="item"><div class="k"><span data-count="700">700</span><small>出</small></div><div class="l">传 统 剧 目</div></div><div class="item"><div class="k"><span data-count="30">30</span><small>根</small></div><div class="l">一 副 木 偶 的 提 线</div></div><div class="item"><div class="k"><span data-count="900">900</span><small>年</small></div><div class="l">宋 元 至 今 的 传 承</div></div><div class="item"><div class="k"><span data-count="2006">2006</span><small>年</small></div><div class="l">首 批 国 家 级 非 遗</div></div></div></div>
+  </section>
+
+  <section class="sec" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="sh" data-reveal>
+        <div><div class="lab"><i>玩</i>HANDS ON</div><h2>上手提线</h2></div>
+        <span class="mono">拖动操纵杆 · 甩快些会腾空</span>
+      </div>
+      <div id="puppet-stage" data-reveal>
+        <p class="puppet-hint"><b>提线</b>　按住舞台拖动操纵杆，八根丝线牵着它走；松手，它自己垂落站稳。</p>
+        <div class="puppet-actions">
+          <button type="button" data-puppet-act="bow">鞠躬</button>
+          <button type="button" data-puppet-act="wave">招手</button>
+          <button type="button" data-puppet-act="spin">转身</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="sec">
@@ -161,5 +180,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script src="assets/js/site.js"></script>
+<script src="assets/js/fx.js"></script>
+<script src="assets/js/puppet.js"></script>
 </body>
 </html>
