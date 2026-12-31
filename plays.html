@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>剧目 · 悬丝｜泉州提线木偶戏数字剧场</title>
+<meta name="description" content="悬丝剧场：泉州提线木偶戏数字剧场，剧目、木偶谱、工序、演出与非遗档案。">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="edge l" aria-hidden="true"></div><div class="edge r" aria-hidden="true"></div>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html"><b>悬<em>丝</em></b><span>XUAN SI</span></a>
+    <nav class="links"><a href="index.html" class="">首页</a><a href="plays.html" class="on">剧目</a><a href="figures.html" class="">木偶谱</a><a href="craft.html" class="">工序</a><a href="schedule.html" class="">演出</a><a href="about.html" class="">关于</a></nav>
+    <div class="nav-right">QUANZHOU<em>泉州 · 提线木偶</em></div>
+    <button class="burger" aria-label="打开菜单" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</header>
+<nav class="mmenu" aria-label="移动端菜单"><a href="index.html" class=""><small>01</small>首页</a><a href="plays.html" class="on"><small>02</small>剧目</a><a href="figures.html" class=""><small>03</small>木偶谱</a><a href="craft.html" class=""><small>04</small>工序</a><a href="schedule.html" class=""><small>05</small>演出</a><a href="about.html" class=""><small>06</small>关于</a></nav>
+<main>
+  <section class="phead">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="ghost" aria-hidden="true">剧</div>
+    <div class="wrap">
+      <div class="rig" data-strings="7" data-len="86" aria-hidden="true"></div>
+      <div class="eyebrow fade-init">REPERTOIRE　/　剧目档案</div>
+      <h1 data-split>七百出老戏，<br>一天看不完</h1>
+      <p class="lead fade-init">泉州提线木偶戏的传统剧目号称七百余出，从神话、武打到世俗喜剧，一副木偶能把整座戏台的事都演了。这里先挑六出，按行当分开看。</p>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="chips" data-filter data-reveal>
+        <button class="chip on" data-cat="all">全部</button>
+        <button class="chip" data-cat="god">神话</button>
+        <button class="chip" data-cat="wushu">武打</button>
+        <button class="chip" data-cat="comedy">喜剧</button>
+        <button class="chip" data-cat="lyric">抒情</button>
+      </div>
+      <div class="bento">
+        <a class="pcard jcard b1" href="plays.html" data-cat="lyric" data-reveal>
+          <div class="ph"><img src="assets/img/dan.jpg" alt="《若兰行》"></div>
+          <span class="tag">旦</span>
+          <div class="body"><div class="no">NO. 01 / 文戏</div><h4>若兰行</h4><p>一副水袖，走的是闺门旦的路子。抬眼、垂手、回身，都压在半寸之间，线一松，情绪就散。</p></div>
+        </a>
+        <a class="pcard jcard b2" href="plays.html" data-cat="comedy" data-reveal>
+          <div class="ph"><img src="assets/img/monkey.jpg" alt="《驯猴》"></div>
+          <span class="tag">猴</span>
+          <div class="body"><div class="no">NO. 02 / 猴戏</div><h4>驯猴</h4><p>全剧几乎没有台词，靠一只猴子的贪、怕、赖撑满三十分钟。</p></div>
+        </a>
+        <a class="pcard jcard b3" href="plays.html" data-cat="comedy" data-reveal>
+          <div class="ph"><img src="assets/img/zhongkui.jpg" alt="《钟馗醉酒》"></div>
+          <span class="tag">净</span>
+          <div class="body"><div class="no">NO. 03</div><h4>钟馗醉酒</h4><p>脸越凶，步越软。</p></div>
+        </a>
+        <a class="pcard jcard b4" href="plays.html" data-cat="comedy" data-reveal>
+          <div class="ph"><img src="assets/img/chou.jpg" alt="《小沙弥下山》"></div>
+          <span class="tag">丑</span>
+          <div class="body"><div class="no">NO. 04</div><h4>小沙弥下山</h4><p>憨态可掬，一步一笑。</p></div>
+        </a>
+        <a class="pcard jcard b5" href="plays.html" data-cat="god" data-reveal>
+          <div class="ph"><img src="assets/img/stage.jpg" alt="《水漫金山》"></div>
+          <span class="tag wide">神话</span>
+          <div class="body"><div class="no">NO. 05 / 大戏</div><h4>水漫金山</h4><p>满台水旗，木偶与水同舞，是检验一个剧团家底的戏。</p></div>
+        </a>
+        <a class="pcard jcard b6" href="plays.html" data-cat="god" data-reveal>
+          <div class="ph"><img src="assets/img/sheng.jpg" alt="《大出苏》"></div>
+          <span class="tag">生</span>
+          <div class="body"><div class="no">NO. 06 / 仪式剧</div><h4>大出苏</h4><p>开台必演的祈福戏，图的是一个“顺”字。</p></div>
+        </a>
+        </div>
+      <div class="pager" data-reveal>
+        <span class="mono">共 700+ 出 · 当前第 1 页</span>
+        <div class="pages">
+          <span class="chip on">1</span><span class="chip">2</span><span class="chip">3</span><span class="chip">→</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="ghost" aria-hidden="true">悬丝</div>
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <a class="brand" href="index.html"><b>悬<em>丝</em></b><span>XUAN SI</span></a>
+        <p>泉州提线木偶戏数字剧场<br>一线牵千年，看的是木偶，动的是人心。</p>
+      </div>
+      <div>
+        <h4>站内</h4>
+        <p><a href="plays.html">剧目档案</a>　<a href="figures.html">木偶谱</a><br>
+        <a href="craft.html">制作工序</a>　<a href="schedule.html">演出排期</a><br>
+        <a href="about.html">关于悬丝</a></p>
+      </div>
+      <div>
+        <h4>说明</h4>
+        <p>本页为《PSAI 网页界面设计》期末作业<br>
+        设计：檀凯钧　25数媒五班　4号<br>
+        视觉素材为 AI 生成示意，排期为设计示意</p>
+      </div>
+    </div>
+    <div class="copy"><span>悬丝 XUANSI　/　泉州提线木偶戏数字剧场</span><span>2026 · 课程作业 · 非商业用途</span></div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

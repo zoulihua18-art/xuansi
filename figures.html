@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>木偶谱 · 悬丝｜泉州提线木偶戏数字剧场</title>
+<meta name="description" content="悬丝剧场：泉州提线木偶戏数字剧场，剧目、木偶谱、工序、演出与非遗档案。">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="edge l" aria-hidden="true"></div><div class="edge r" aria-hidden="true"></div>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html"><b>悬<em>丝</em></b><span>XUAN SI</span></a>
+    <nav class="links"><a href="index.html" class="">首页</a><a href="plays.html" class="">剧目</a><a href="figures.html" class="on">木偶谱</a><a href="craft.html" class="">工序</a><a href="schedule.html" class="">演出</a><a href="about.html" class="">关于</a></nav>
+    <div class="nav-right">QUANZHOU<em>泉州 · 提线木偶</em></div>
+    <button class="burger" aria-label="打开菜单" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</header>
+<nav class="mmenu" aria-label="移动端菜单"><a href="index.html" class=""><small>01</small>首页</a><a href="plays.html" class=""><small>02</small>剧目</a><a href="figures.html" class="on"><small>03</small>木偶谱</a><a href="craft.html" class=""><small>04</small>工序</a><a href="schedule.html" class=""><small>05</small>演出</a><a href="about.html" class=""><small>06</small>关于</a></nav>
+<main>
+  <section class="phead">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="ghost" aria-hidden="true">偶</div>
+    <div class="wrap">
+      <div class="rig" data-strings="7" data-len="86" aria-hidden="true"></div>
+      <div class="eyebrow fade-init">MARIONETTE　/　木偶谱</div>
+      <h1 data-split>一副木偶，<br>三十根线</h1>
+      <p class="lead fade-init">木偶不是玩偶。它是樟木雕的头、竹篾编的身、三十根丝线编的神经。线往哪儿走，它就往哪儿活。</p>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:clamp(30px,4vw,60px)">
+    <div class="wrap">
+      <div class="figure-grid">
+        <div class="diagram" data-reveal>
+          <div class="ph"><img src="assets/img/sheng.jpg" alt="生角木偶线位示意"></div>
+          <svg class="overlay" viewBox="0 0 460 620" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <rect x="150" y="26" width="160" height="8" rx="1.5" fill="#C8A059"/>
+            <circle cx="230" cy="30" r="3.4" fill="#C8452C"/>
+            <g stroke="#C8A059" stroke-width="1" opacity=".6" stroke-dasharray="2 5">
+              <path d="M160 34 L138 620"/><path d="M184 34 L174 620"/><path d="M207 34 L207 620"/>
+              <path d="M230 34 L230 620"/><path d="M253 34 L253 620"/><path d="M276 34 L286 620"/><path d="M300 34 L322 620"/>
+            </g>
+            <g stroke="#F2EADD" stroke-width="1" opacity=".3"><path d="M150 20 L150 42"/><path d="M310 20 L310 42"/></g>
+            <text x="322" y="34" font-family="Noto Sans SC, sans-serif" font-size="11" fill="#F2EADD" opacity=".65" letter-spacing="2">提线板</text>
+          </svg>
+          <div class="cap">线位示意 · 头二线、手八线、脚二线，全偶十六至三十余根</div>
+        </div>
+        <div class="rows" data-reveal>
+          <div class="row"><div class="role">生</div><div class="desc">文小生、武小生。走路要稳，转身要轻，最难的是“站得住”。</div><div class="num">头 2 · 手 8</div></div>
+          <div class="row"><div class="role">旦</div><div class="desc">闺门旦、花旦。水袖、碎步、低眉，全靠手腕的两根细线。</div><div class="num">头 2 · 手 8</div></div>
+          <div class="row"><div class="role">净</div><div class="desc">花脸。动作幅度最大，线要最粗，才扛得住一身火气。</div><div class="num">头 2 · 手 8 · 背 1</div></div>
+          <div class="row"><div class="role">末</div><div class="desc">老生、杂脚。戏里的长辈与路人，稳字当头。</div><div class="num">头 2 · 手 6</div></div>
+          <div class="row"><div class="role">丑</div><div class="desc">三花脸。可以歪、可以倒，越不守规矩越好看。</div><div class="num">头 2 · 手 8 · 脚 2</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh" data-reveal>
+        <div><div class="lab"><i>02</i>FOUR ROLES</div><h2>四张脸，四种脾气</h2></div>
+        <span class="mono">生 · 旦 · 净 · 丑</span>
+      </div>
+      <div class="faces">
+        <div class="face jcard" data-reveal data-tilt><div class="ph" data-unveil><img src="assets/img/sheng.jpg" alt="生角"></div><div class="body"><h4>生</h4><p>端正、克制，戏里的脊梁。</p></div></div>
+        <div class="face jcard" data-reveal data-tilt><div class="ph" data-unveil><img src="assets/img/dan.jpg" alt="旦角"></div><div class="body"><h4>旦</h4><p>柔，但每一寸都算过。</p></div></div>
+        <div class="face jcard" data-reveal data-tilt><div class="ph" data-unveil><img src="assets/img/zhongkui.jpg" alt="净角"></div><div class="body"><h4>净</h4><p>脸谱先声夺人，动作跟着炸。</p></div></div>
+        <div class="face jcard" data-reveal data-tilt><div class="ph" data-unveil><img src="assets/img/chou.jpg" alt="丑角"></div><div class="body"><h4>丑</h4><p>最自由的一副身子。</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh" data-reveal><div><div class="lab"><i>03</i>STRUCTURE</div><h2>四件事，决定它能不能活</h2></div></div>
+      <div class="quad">
+        <div class="it jcard" data-reveal><div class="no">A</div><h4>樟木雕头</h4><div class="ln"></div><p>樟木含油、不易开裂，雕出的头能传几代人。开脸先定行当，再定性格。</p></div>
+        <div class="it jcard" data-reveal><div class="no">B</div><h4>竹篾编身</h4><div class="ln"></div><p>身子轻，线才带得动。竹篾编成躯干，外头再套戏服，一尊不过几斤。</p></div>
+        <div class="it jcard" data-reveal><div class="no">C</div><h4>十六至三十线</h4><div class="ln"></div><p>线越多，动作越细，操纵也越吃功夫。名角身上常有三十余根。</p></div>
+        <div class="it jcard" data-reveal><div class="no">D</div><h4>一线一动作</h4><div class="ln"></div><p>没有关节的自动，只有人的手动。木偶的“呼吸”，是操纵者给的。</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="ghost" aria-hidden="true">悬丝</div>
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <a class="brand" href="index.html"><b>悬<em>丝</em></b><span>XUAN SI</span></a>
+        <p>泉州提线木偶戏数字剧场<br>一线牵千年，看的是木偶，动的是人心。</p>
+      </div>
+      <div>
+        <h4>站内</h4>
+        <p><a href="plays.html">剧目档案</a>　<a href="figures.html">木偶谱</a><br>
+        <a href="craft.html">制作工序</a>　<a href="schedule.html">演出排期</a><br>
+        <a href="about.html">关于悬丝</a></p>
+      </div>
+      <div>
+        <h4>说明</h4>
+        <p>本页为《PSAI 网页界面设计》期末作业<br>
+        设计：檀凯钧　25数媒五班　4号<br>
+        视觉素材为 AI 生成示意，排期为设计示意</p>
+      </div>
+    </div>
+    <div class="copy"><span>悬丝 XUANSI　/　泉州提线木偶戏数字剧场</span><span>2026 · 课程作业 · 非商业用途</span></div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
