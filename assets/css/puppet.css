@@ -1,0 +1,161 @@
+/* ============================================================
+   悬丝 · 可拖拽提线木偶互动模块
+   舞台：墨黑幕布 / 灯影光束 / 金线边框；按钮沿用站内 chip 风格
+   依赖：页面存在 #puppet-stage 容器，puppet.js 注入 canvas
+   ============================================================ */
+
+#puppet-stage{
+  --p-ink:#14100c; --p-ink2:#1c1713;
+  --p-paper:#f2eadd; --p-paper-dim:rgba(242,234,221,.68); --p-paper-faint:rgba(242,234,221,.42);
+  --p-gold:#c8a059; --p-gold2:#e8cd93; --p-gold-dim:rgba(200,160,89,.55);
+  --p-red:#a3372b; --p-red2:#c8452c;
+  --p-line:rgba(242,234,221,.13); --p-line-gold:rgba(200,160,89,.34);
+  --p-serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --p-sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --p-ease:cubic-bezier(.22,1,.36,1);
+
+  position:relative;
+  box-sizing:border-box;
+  width:100%;
+  height:520px;
+  overflow:hidden;
+  isolation:isolate;
+  border:1px solid var(--p-line-gold);
+  /* 双线金框：外框 + 内衬线 */
+  box-shadow:
+    inset 0 0 0 6px var(--p-ink),
+    inset 0 0 0 7px rgba(200,160,89,.22),
+    inset 0 -90px 90px -40px rgba(0,0,0,.75),
+    0 30px 60px -30px rgba(0,0,0,.8);
+  background:
+    /* 台口地光 */
+    radial-gradient(58% 26% at 50% 96%, rgba(232,205,147,.20), rgba(232,205,147,0) 70%),
+    /* 中央灯影晕 */
+    radial-gradient(72% 88% at 50% 30%, rgba(200,160,89,.16), rgba(200,160,89,0) 62%),
+    /* 幕布竖褶 */
+    repeating-linear-gradient(90deg,
+      rgba(255,235,200,.017) 0 14px,
+      rgba(0,0,0,.13) 14px 30px,
+      rgba(0,0,0,0) 30px 54px),
+    /* 两侧压暗 */
+    linear-gradient(90deg, rgba(0,0,0,.72), rgba(0,0,0,0) 16%, rgba(0,0,0,0) 84%, rgba(0,0,0,.72)),
+    /* 顶部幕檐阴影 + 台面 */
+    linear-gradient(180deg, rgba(0,0,0,.78), rgba(0,0,0,0) 18%, rgba(0,0,0,0) 86%, rgba(58,38,20,.55) 86.5%, rgba(24,16,10,.9) 100%),
+    var(--p-ink);
+  color:var(--p-paper);
+  font-family:var(--p-sans);
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* 灯影光束：与站内 .beam 同语言 */
+#puppet-stage::before{
+  content:"";
+  position:absolute; z-index:1; pointer-events:none;
+  left:50%; top:-2%;
+  width:min(560px,86%); height:104%;
+  transform:translateX(-50%) rotate(4deg);
+  transform-origin:50% 0;
+  background:linear-gradient(180deg, rgba(255,214,150,.30), rgba(255,190,110,.09) 55%, rgba(255,190,110,0) 88%);
+  clip-path:polygon(43% 0,57% 0,97% 100%,3% 100%);
+  mix-blend-mode:screen;
+  filter:blur(5px);
+}
+/* 台面金线 */
+#puppet-stage::after{
+  content:"";
+  position:absolute; z-index:1; pointer-events:none;
+  left:7%; right:7%; bottom:13.5%; height:1px;
+  background:linear-gradient(90deg, transparent, var(--p-gold-dim) 22%, var(--p-gold-dim) 78%, transparent);
+  opacity:.65;
+}
+
+#puppet-stage .puppet-canvas{
+  position:absolute; inset:0; z-index:2;
+  display:block; width:100%; height:100%;
+  touch-action:none;
+  cursor:grab;
+}
+#puppet-stage.is-dragging .puppet-canvas{cursor:grabbing}
+#puppet-stage.puppet-reduced .puppet-canvas{cursor:default}
+
+/* 小提示文字（文案由 HTML 给） */
+#puppet-stage .puppet-hint{
+  position:absolute; z-index:3;
+  left:22px; bottom:18px;
+  margin:0; max-width:min(340px,62%);
+  font-size:11px; line-height:1.9; letter-spacing:.24em;
+  color:var(--p-paper-faint);
+  pointer-events:none;
+}
+#puppet-stage .puppet-hint b{
+  font-family:var(--p-serif); font-weight:700; letter-spacing:.3em;
+  color:var(--p-gold2);
+}
+/* 减少动态时提示更醒目 */
+#puppet-stage.puppet-reduced .puppet-hint{
+  color:var(--p-paper-dim);
+  border:1px solid var(--p-line-gold);
+  background:rgba(16,13,11,.72);
+  padding:8px 14px;
+}
+
+/* 动作按钮：站内 chip 同款 */
+#puppet-stage .puppet-actions{
+  position:absolute; z-index:3;
+  right:22px; bottom:16px;
+  display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;
+}
+#puppet-stage [data-puppet-act]{
+  box-sizing:border-box;
+  height:38px; padding:0 22px;
+  display:inline-flex; align-items:center; gap:9px;
+  font-family:var(--p-sans); font-size:12px; letter-spacing:.26em; text-indent:.26em;
+  color:var(--p-paper-dim);
+  background:rgba(16,13,11,.55);
+  border:1px solid var(--p-line);
+  cursor:pointer;
+  transition:border-color .45s var(--p-ease), color .45s var(--p-ease),
+             background .45s var(--p-ease), transform .45s var(--p-ease);
+}
+#puppet-stage [data-puppet-act]::before{
+  content:""; width:5px; height:5px; border-radius:50%; flex:none;
+  background:var(--p-red2);
+  box-shadow:0 0 0 0 rgba(200,69,44,.5);
+  transition:background .45s var(--p-ease);
+}
+#puppet-stage [data-puppet-act]:hover{
+  border-color:var(--p-gold); color:var(--p-gold2);
+  transform:translateY(-2px);
+}
+#puppet-stage [data-puppet-act]:active{
+  background:var(--p-gold); border-color:var(--p-gold); color:var(--p-ink);
+  transform:translateY(0);
+}
+#puppet-stage [data-puppet-act]:active::before{background:var(--p-red)}
+#puppet-stage [data-puppet-act]:focus-visible{
+  outline:1px solid var(--p-gold2); outline-offset:3px;
+}
+#puppet-stage.puppet-reduced [data-puppet-act]{opacity:.45; pointer-events:none}
+
+@media (max-width:720px){
+  #puppet-stage{height:420px}
+  #puppet-stage .puppet-hint{
+    left:14px; right:14px; bottom:62px; max-width:none;
+    text-align:center;
+    font-size:10px; letter-spacing:.18em;
+  }
+  #puppet-stage .puppet-actions{
+    left:0; right:0; bottom:12px;
+    justify-content:center; gap:8px; padding:0 10px;
+  }
+  #puppet-stage [data-puppet-act]{
+    height:36px; padding:0 16px; font-size:11px; letter-spacing:.2em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  #puppet-stage [data-puppet-act]{transition:none}
+  #puppet-stage [data-puppet-act]:hover{transform:none}
+}

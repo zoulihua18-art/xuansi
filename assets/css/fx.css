@@ -1,0 +1,184 @@
+/* ============================================================
+   悬丝 · 互动增强层 fx.css（独立文件，不改 site.css）
+   层级：内容 z4 / 聚光灯 z40 / 导航 z50 / 锣鼓钮 z58 /
+         纸纹 z60 / 移动菜单 z65 / 光标饰件 z90 / 幕布 z100
+   ============================================================ */
+
+/* —— a) 聚光灯灯影跟随 —— */
+.fx-spot{
+  position:fixed; inset:0; z-index:40; pointer-events:none;
+  mix-blend-mode:screen; opacity:0;
+  background:
+    radial-gradient(240px circle at var(--fx-x,50%) var(--fx-y,42%),
+      rgba(255,224,168,.20), rgba(232,205,147,.07) 46%, transparent 72%),
+    radial-gradient(620px circle at var(--fx-x,50%) var(--fx-y,42%),
+      rgba(200,160,89,.10), rgba(200,160,89,.03) 52%, transparent 75%);
+  transition:opacity 1.1s ease;
+  transform-origin:var(--fx-x,50%) var(--fx-y,42%);
+  will-change:opacity;
+}
+.fx-spot.fx-on{opacity:1}
+/* 指针静止 3 秒：光晕呼吸微缩（以指针为原点缩放，不漂移） */
+.fx-spot.fx-idle{animation:fx-breathe 4.6s ease-in-out infinite}
+@keyframes fx-breathe{
+  0%,100%{transform:scale(1);    opacity:.82}
+  50%    {transform:scale(.9);   opacity:.58}
+}
+
+/* —— b) 卡片倾斜光泽（倾斜本体由 fx.js 驱动，光泽在此）—— */
+.fx-tilt{position:relative}
+.fx-sheen{
+  position:absolute; inset:0; z-index:5; pointer-events:none;
+  opacity:0; transition:opacity .55s ease;
+  background:
+    radial-gradient(420px circle at var(--mx,50%) var(--my,50%),
+      rgba(255,226,170,.20), rgba(200,160,89,.06) 42%, transparent 68%),
+    linear-gradient(115deg,
+      transparent calc(var(--mx,50%) - 34%),
+      rgba(232,205,147,.13) var(--mx,50%),
+      transparent calc(var(--mx,50%) + 34%));
+  mix-blend-mode:screen;
+}
+.fx-tilt.fx-hover .fx-sheen{opacity:1}
+/* 金边随光泽亮起（不碰 .jcard 原有 ::before/::after 提线） */
+.fx-tilt.fx-hover{border-color:rgba(200,160,89,.55)}
+
+/* —— c) 提线架光标饰件（尾随原生光标，不隐藏原生光标）—— */
+.fx-cursor{
+  position:fixed; left:0; top:0; z-index:90; pointer-events:none;
+  width:44px; height:40px; opacity:0;
+  transition:opacity .45s ease;
+  will-change:transform;
+}
+.fx-cursor.fx-on{opacity:1}
+.fx-cursor .fx-bar{
+  position:absolute; left:0; top:0; width:44px; height:2px; border-radius:2px;
+  background:linear-gradient(90deg,transparent,#c8a059 18%,#e8cd93 50%,#c8a059 82%,transparent);
+  box-shadow:0 0 8px rgba(200,160,89,.55);
+}
+.fx-cursor .fx-bar::before,.fx-cursor .fx-bar::after{
+  content:""; position:absolute; top:50%; width:4px; height:4px; border-radius:50%;
+  background:#c8a059; transform:translateY(-50%);
+}
+.fx-cursor .fx-bar::before{left:2px}
+.fx-cursor .fx-bar::after{right:2px}
+.fx-cursor .fx-strings{
+  position:absolute; left:0; top:2px; width:44px; height:28px;
+  transform-origin:50% 0;
+  transition:transform .38s cubic-bezier(.22,1,.36,1);
+}
+.fx-cursor .fx-strings i{
+  position:absolute; top:0; width:1px; height:100%;
+  background:linear-gradient(180deg,rgba(200,160,89,.85),rgba(200,160,89,.18));
+}
+.fx-cursor .fx-strings i:nth-child(1){left:6px;  height:82%}
+.fx-cursor .fx-strings i:nth-child(2){left:21.5px}
+.fx-cursor .fx-strings i:nth-child(3){right:6px; height:82%}
+.fx-cursor .fx-dot{
+  position:absolute; left:50%; top:31px; width:7px; height:7px; border-radius:50%;
+  background:#c8452c; box-shadow:0 0 12px rgba(200,69,44,.9);
+  transform:translateX(-50%) scale(1);
+  transition:transform .38s cubic-bezier(.22,1,.36,1), top .38s cubic-bezier(.22,1,.36,1);
+}
+/* 悬停可点元素：丝线收紧变短、朱砂点放大上提，像操纵者收线 */
+.fx-cursor.fx-hot .fx-strings{transform:scaleY(.52)}
+.fx-cursor.fx-hot .fx-dot{top:18px; transform:translateX(-50%) scale(1.75)}
+.fx-cursor.fx-down .fx-strings{transform:scaleY(.34)}
+.fx-cursor.fx-down .fx-dot{top:13px; transform:translateX(-50%) scale(1.35)}
+
+/* —— d) 锣鼓开关 —— */
+.fx-sound{
+  position:fixed; right:22px; bottom:22px; z-index:58;
+  display:inline-flex; align-items:center; gap:10px;
+  height:42px; padding:0 18px; cursor:pointer;
+  background:rgba(22,18,16,.82); color:rgba(242,234,221,.72);
+  border:1px solid rgba(242,234,221,.18); border-radius:999px;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:12px; letter-spacing:.26em; font-weight:300;
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  transition:border-color .45s ease,color .45s ease,background .45s ease,transform .45s ease;
+}
+.fx-sound:hover{border-color:rgba(200,160,89,.7); color:#e8cd93; transform:translateY(-2px)}
+.fx-sound .fx-sound-dot{
+  width:6px; height:6px; border-radius:50%; flex:none;
+  background:rgba(242,234,221,.35); transition:background .4s ease,box-shadow .4s ease;
+}
+.fx-sound[aria-pressed="true"]{border-color:rgba(200,160,89,.75); color:#e8cd93}
+.fx-sound[aria-pressed="true"] .fx-sound-dot{
+  background:#c8452c; box-shadow:0 0 12px rgba(200,69,44,.95);
+}
+.fx-sound:focus-visible{outline:1px solid #c8a059; outline-offset:3px}
+
+/* —— e) 章节标题幕布揭开 —— */
+.sec .sh.fx-sh{position:relative}
+.fx-sh .fx-curtain{
+  position:absolute; top:-14px; bottom:-14px; width:50.5%; z-index:6;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(0,0,0,.5),transparent 24%,transparent 76%,rgba(0,0,0,.62)),
+    repeating-linear-gradient(90deg,#1d0a07 0,#43150e 20px,#5a1d12 31px,#240c08 52px,#170806 68px);
+  transition:transform 1.35s cubic-bezier(.76,0,.24,1);
+  will-change:transform;
+}
+.fx-sh .fx-curtain.l{left:0;  transform-origin:0 50%;   box-shadow:inset -34px 0 46px rgba(0,0,0,.72)}
+.fx-sh .fx-curtain.r{right:0; transform-origin:100% 50%; box-shadow:inset  34px 0 46px rgba(0,0,0,.72)}
+/* 中缝金线 */
+.fx-sh .fx-curtain.l::after{
+  content:""; position:absolute; right:0; top:6%; bottom:6%; width:1px;
+  background:linear-gradient(180deg,transparent,#c8a059 30%,#c8a059 70%,transparent);
+  transition:opacity .5s ease;
+}
+.fx-sh.fx-open .fx-curtain.l{transform:scaleX(0)}
+.fx-sh.fx-open .fx-curtain.r{transform:scaleX(0)}
+.fx-sh.fx-open .fx-curtain.l::after{opacity:0}
+
+/* —— f) 筛选：计数提示 + 丝线垂落 —— */
+.fx-count{
+  display:inline-flex; align-items:center; gap:12px;
+  margin:-26px 0 30px; font-size:11px; letter-spacing:.32em;
+  color:rgba(242,234,221,.5);
+}
+.fx-count::before{
+  content:""; width:26px; height:1px;
+  background:linear-gradient(90deg,#c8a059,transparent);
+}
+.fx-count b{font-family:"Noto Serif SC","Songti SC",serif; font-size:15px;
+  font-weight:700; color:#e8cd93; letter-spacing:.08em}
+.fx-count .fx-count-cat{color:rgba(200,160,89,.85)}
+/* 入场卡片顶部垂下一根丝线 + 朱砂小点，随后收起（不碰卡片 transform，避开 GSAP 入场） */
+.fx-thread{
+  position:absolute; left:50%; top:0; z-index:6; width:1px; height:64px;
+  pointer-events:none; transform-origin:50% 0; transform:scaleY(0); opacity:0;
+  background:linear-gradient(180deg,transparent,rgba(200,160,89,.9));
+}
+.fx-thread::after{
+  content:""; position:absolute; left:50%; bottom:-3px; width:6px; height:6px;
+  border-radius:50%; background:#c8452c; transform:translateX(-50%);
+  box-shadow:0 0 12px rgba(200,69,44,.9);
+}
+.fx-drop .fx-thread{animation:fx-thread-drop 1.15s cubic-bezier(.22,1,.36,1) both}
+@keyframes fx-thread-drop{
+  0%  {transform:scaleY(0);   opacity:0}
+  22% {opacity:1}
+  46% {transform:scaleY(1);   opacity:1}
+  72% {transform:scaleY(.86); opacity:.9}
+  100%{transform:scaleY(0);   opacity:0}
+}
+
+/* —— 移动端 / 触摸降级 —— */
+@media (hover:none), (pointer:coarse){
+  .fx-spot,.fx-cursor{display:none!important}
+  .fx-sheen{display:none}
+}
+@media (max-width:640px){
+  .fx-sound{right:14px; bottom:14px; height:38px; padding:0 14px; font-size:11px}
+  .fx-sh .fx-curtain{top:-8px; bottom:-8px}
+  .fx-count{margin:-22px 0 24px}
+}
+
+/* —— reduced-motion：全静默（锣鼓为用户主动开启，保留按钮）—— */
+@media (prefers-reduced-motion:reduce){
+  .fx-spot,.fx-cursor,.fx-sheen,.fx-thread{display:none!important}
+  .fx-sh .fx-curtain{display:none!important}
+  .fx-sound{transition:none}
+}
